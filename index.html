@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ФинСвобода - Финансовая свобода от долгов</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --secondary: #667eea;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --text-dark: #1a1a1a;
+            --text-gray: #666;
+            --bg-light: #f8f9fa;
+            --border: #e0e0e0;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0066FF 0%, #667eea 50%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 0;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Анимированный фон */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+            animation: backgroundFloat 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes backgroundFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-30px, -30px) rotate(5deg); }
+            66% { transform: translate(30px, 30px) rotate(-5deg); }
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Заставка - улучшенная */
+        .header {
+            text-align: center;
+            color: white;
+            padding: 50px 20px 40px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(0,102,255,0.95) 0%, rgba(102,126,234,0.9) 100%);
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -100%;
+            right: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            animation: pulse 10s ease-in-out infinite;
+            animation-delay: -3s;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.1) 100%);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: logoFloat 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .logo-container .logo {
+            font-size: 64px;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            letter-spacing: -0.03em;
+            animation: fadeInUp 0.8s ease-out;
+            line-height: 1.2;
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+            font-weight: 500;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+            line-height: 1.4;
+        }
+        
+        .header-badge {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Вкладки - улучшенные */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin: 0 20px 24px;
+            overflow-x: auto;
+            padding: 8px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .tab {
+            padding: 14px 24px;
+            background: transparent;
+            color: rgba(255,255,255,0.8);
+            border: none;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.01em;
+        }
+        
+        .tab::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: white;
+            border-radius: 16px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .tab span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        
+        .tab.active::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .tab:not(.active):hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 0 20px;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Карточки */
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 48px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,102,255,0.1);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s ease;
+        }
+        
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        .card h2 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: -0.02em;
+        }
+        
+        .card-icon {
+            font-size: 36px;
+            filter: drop-shadow(0 2px 8px rgba(0,102,255,0.2));
+        }
+        
+        /* Кнопки - исправленные */
+        .btn {
+            width: 100%;
+            padding: 18px 24px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,102,255,0.3);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.01em;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 56px;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:active::before {
+            width: 500px;
+            height: 500px;
+        }
+        
+        .btn:active {
+            transform: scale(0.97);
+        }
+        
+        .btn:hover {
+            box-shadow: 0 8px 28px rgba(0,102,255,0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: 0 4px 16px rgba(0,102,255,0.15);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            box-shadow: 0 6px 20px rgba(16,185,129,0.3);
+        }
+        
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        /* Формы */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-size: 14px;
+            letter-spacing: -0.01em;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--bg-light);
+            letter-spacing: -0.01em;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(0,102,255,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        
+        /* Статистика */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 28px 20px;
+            background: linear-gradient(135deg, rgba(0,102,255,0.12) 0%, rgba(102,126,234,0.1) 100%);
+            border-radius: 24px;
+            border: 2px solid rgba(0,102,255,0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,102,255,0.15) 0%, transparent 70%);
+            animation: rotate 12s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 12px 32px rgba(0,102,255,0.25);
+            border-color: var(--primary);
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.02em;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-gray);
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.01em;
+        }
+        
+        /* Список функций */
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-item {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: scaleY(0);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .feature-item:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .feature-item:hover {
+            padding-left: 16px;
+            background: linear-gradient(90deg, rgba(0,102,255,0.06) 0%, transparent 100%);
+        }
+        
+        .feature-icon {
+            font-size: 36px;
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0,102,255,0.12) 0%, rgba(102,126,234,0.1) 100%);
+            border-radius: 18px;
+            flex-shrink: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0,102,255,0.1);
+        }
+        
+        .feature-item:hover .feature-icon {
+            transform: scale(1.15) rotate(8deg);
+            box-shadow: 0 8px 24px rgba(0,102,255,0.25);
+        }
+        
+        .feature-content {
+            flex: 1;
+        }
+        
+        .feature-title {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            font-size: 17px;
+            letter-spacing: -0.01em;
+        }
+        
+        .feature-desc {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+        
+        /* Результаты калькулятора */
+        .calculator-result {
+            background: linear-gradient(135deg, rgba(0,102,255,0.15) 0%, rgba(102,126,234,0.12) 100%);
+            padding: 32px;
+            border-radius: 24px;
+            margin-top: 24px;
+            border: 2px solid rgba(0,102,255,0.25);
+            animation: slideIn 0.5s ease-out;
+            box-shadow: inset 0 2px 8px rgba(0,102,255,0.1);
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        
+        .result-value {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--primary);
+            text-align: center;
+            margin: 24px 0;
+            text-shadow: 0 2px 12px rgba(0,102,255,0.2);
+            animation: pulse 2s ease-in-out infinite;
+            letter-spacing: -0.03em;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .result-details {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            background: white;
+            border-radius: 16px;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            font-weight: 500;
+        }
+        
+        .result-row:hover {
+            transform: translateX(6px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+        
+        .result-label {
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+        
+        .result-amount {
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 17px;
+        }
+        
+        .result-amount.positive {
+            color: var(--success);
+            font-size: 20px;
+            font-weight: 800;
+        }
+        
+        /* Уведомления */
+        .alert {
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: slideIn 0.3s ease-out;
+            font-weight: 500;
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+        
+        .alert-error {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #991b1b;
+            border: 2px solid #ef4444;
+        }
+        
+        .alert-info {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+            border: 2px solid #3b82f6;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Прогресс бар */
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 24px 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 12px;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,102,255,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Кейсы */
+        .cases-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .case-card {
+            padding: 28px;
+            background: linear-gradient(135deg, rgba(0,102,255,0.08) 0%, rgba(102,126,234,0.06) 100%);
+            border-radius: 24px;
+            border-left: 6px solid var(--primary);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .case-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(0,102,255,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+        
+        .case-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 12px 32px rgba(0,102,255,0.2);
+            border-left-width: 8px;
+        }
+        
+        .case-title {
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+            font-size: 18px;
+            letter-spacing: -0.01em;
+        }
+        
+        .case-details {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        
+        .case-result {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--success);
+            font-weight: 800;
+            font-size: 16px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        /* Декоративные элементы */
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            pointer-events: none;
+        }
+        
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            right: -50px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .circle-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: -30px;
+            animation: float 8s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -20px) scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="decorative-circle circle-1"></div>
+    <div class="decorative-circle circle-2"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">💰</div>
+                </div>
+                <h1>ФинСвобода</h1>
+                <p>Ваша финансовая свобода от долгов</p>
+                <div class="header-badge">✨ Гарантия результата</div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('calculator')">
+                <span>💰 Калькулятор</span>
+            </button>
+            <button class="tab" onclick="switchTab('services')">
+                <span>⚖️ Услуги</span>
+            </button>
+            <button class="tab" onclick="switchTab('cases')">
+                <span>📊 Кейсы</span>
+            </button>
+            <button class="tab" onclick="switchTab('consultation')">
+                <span>💬 Заявка</span>
+            </button>
+        </div>
+        
+        <!-- Калькулятор -->
+        <div id="calculator" class="tab-content active">
+            <div class="card fade-in">
+                <h2><span class="card-icon">💰</span> Рассчитать экономию</h2>
+                <div class="form-group">
+                    <label>Сумма вашего долга (₽)</label>
+                    <input type="number" id="debt-amount" placeholder="Например: 500000" min="0" oninput="updateCalculator()">
+                </div>
+                <div class="form-group">
+                    <label>Количество кредиторов</label>
+                    <select id="creditors-count" onchange="updateCalculator()">
+                        <option value="1">1 кредитор</option>
+                        <option value="2">2 кредитора</option>
+                        <option value="3">3 кредитора</option>
+                        <option value="4">4+ кредиторов</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Срок долга (месяцев)</label>
+                    <input type="number" id="debt-period" placeholder="Сколько месяцев" min="1" oninput="updateCalculator()">
+                </div>
+                <button class="btn" onclick="calculateSavings()">Рассчитать экономию</button>
+                <div id="calculator-result" class="hidden calculator-result">
+                    <div class="result-header">
+                        <div class="result-value" id="result-value">0 ₽</div>
+                        <div style="color: var(--text-gray); font-size: 15px; font-weight: 600;">Ваша экономия</div>
+                    </div>
+                    <div class="result-details" id="result-details"></div>
+                    <div style="margin-top: 28px;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div style="text-align: center; font-size: 14px; color: var(--text-gray); margin-top: 12px; font-weight: 600;">
+                            <span id="progress-text">0%</span> от долга
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card fade-in">
+                <h2><span class="card-icon">📊</span> Наша статистика</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">847</div>
+                        <div class="stat-label">Решённых дел</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">92%</div>
+                        <div class="stat-label">Успешных</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">52%</div>
+                        <div class="stat-label">Средняя экономия</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">4.8★</div>
+                        <div class="stat-label">Рейтинг</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Услуги -->
+        <div id="services" class="tab-content">
+            <div class="card fade-in">
+                <h2><span class="card-icon">⚖️</span> Наши услуги</h2>
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <div class="feature-icon">💼</div>
+                        <div class="feature-content">
+                            <div class="feature-title">Реструктуризация долгов</div>
+                            <div class="feature-desc">Индивидуальный план погашения с комфортными условиями</div>
+                        </div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">🤝</div>
+                        <div class="feature-content">
+                            <div class="feature-title">Переговоры с кредиторами</div>
+                            <div class="feature-desc">Ведём переговоры от вашего имени, добиваемся снижения</div>
+                        </div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">⚖️</div>
+                        <div class="feature-content">
+                            <div class="feature-title">Защита в суде</div>
+                            <div class="feature-desc">Представляем ваши интересы в судебных заседаниях</div>
+                        </div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">📋</div>
+                        <div class="feature-content">
+                            <div class="feature-title">Полное сопровождение</div>
+                            <div class="feature-desc">Комплексное решение всех ваших долговых проблем</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card fade-in">
+                <h2><span class="card-icon">✅</span> Преимущества</h2>
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <div class="feature-icon">💰</div>
+                        <div class="feature-content">
+                            <div class="feature-title">Первая консультация бесплатно</div>
+                            <div class="feature-desc">Без обязательств и скрытых платежей</div>
+                        </div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-content">
+                            <div class="feature-title">Ответ в течение 15 минут</div>
+                            <div class="feature-desc">Быстрая реакция на ваши заявки</div>
+                        </div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">🔒</div>
+                        <div class="feature-content">
+                            <div class="feature-title">Гарантия конфиденциальности</div>
+                            <div class="feature-desc">Ваши данные защищены законом</div>
+                        </div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">✅</div>
+                        <div class="feature-content">
+                            <div class="feature-title">Гарантия результата</div>
+                            <div class="feature-desc">Или возврат средств</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Кейсы -->
+        <div id="cases" class="tab-content">
+            <div class="card fade-in">
+                <h2><span class="card-icon">📊</span> Наши успешные дела</h2>
+                <div class="cases-grid">
+                    <div class="case-card">
+                        <div class="case-title">Кейс 1: Реструктуризация долга 2.5 млн ₽</div>
+                        <div class="case-details">
+                            • Исходная сумма: 2 500 000 ₽<br>
+                            • Срок: 2 месяца<br>
+                            • Работали с 3 кредиторами
+                        </div>
+                        <div class="case-result">
+                            ✅ Сэкономили: 1 300 000 ₽ (52%)
+                        </div>
+                    </div>
+                    
+                    <div class="case-card">
+                        <div class="case-title">Кейс 2: Переговоры с банком</div>
+                        <div class="case-details">
+                            • Исходная сумма: 850 000 ₽<br>
+                            • Срок: 3 недели<br>
+                            • Один крупный кредитор
+                        </div>
+                        <div class="case-result">
+                            ✅ Снизили ставку на 50%
+                        </div>
+                    </div>
+                    
+                    <div class="case-card">
+                        <div class="case-title">Кейс 3: Защита в суде</div>
+                        <div class="case-details">
+                            • Исходная сумма: 1 200 000 ₽<br>
+                            • Срок: 1.5 месяца<br>
+                            • Судебное разбирательство
+                        </div>
+                        <div class="case-result">
+                            ✅ Полное списание через суд
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Заявка -->
+        <div id="consultation" class="tab-content">
+            <div class="card fade-in">
+                <h2><span class="card-icon">💬</span> Заявка на консультацию</h2>
+                <div id="consultation-alert"></div>
+                <form id="consultation-form" onsubmit="submitConsultation(event)">
+                    <div class="form-group">
+                        <label>Ваше имя *</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон *</label>
+                        <input type="tel" id="phone" placeholder="+7 (9XX) XXX-XX-XX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telegram *</label>
+                        <input type="text" id="telegram" placeholder="@username или +7XXXXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Сумма долга (₽)</label>
+                        <input type="number" id="form-debt-amount" placeholder="Необязательно">
+                    </div>
+                    <div class="form-group">
+                        <label>Опишите вашу ситуацию</label>
+                        <textarea id="message" placeholder="Расскажите о ваших долгах, кредиторах и т.д."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">
+                        <span id="submit-text">Отправить заявку</span>
+                        <span id="submit-loading" class="hidden loading"></span>
+                    </button>
+                    <div class="alert alert-info">
+                        ⚡ Мы свяжемся с вами в течение 15 минут после отправки заявки
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Инициализация Telegram Web App
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+        
+        // Настройка цветов темы
+        tg.setHeaderColor('#0066FF');
+        tg.setBackgroundColor('#0066FF');
+        
+        // Переключение вкладок
+        function switchTab(tabName) {
+            // Скрыть все вкладки
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Показать выбранную вкладку
+            document.getElementById(tabName).classList.add('active');
+            event.target.closest('.tab').classList.add('active');
+            
+            tg.HapticFeedback.impactOccurred('light');
+        }
+        
+        // Обновление калькулятора в реальном времени
+        function updateCalculator() {
+            const debtAmount = parseFloat(document.getElementById('debt-amount').value) || 0;
+            if (debtAmount > 0) {
+                // Показываем предварительный результат
+                const savings = debtAmount * 0.52;
+                document.getElementById('result-value').textContent = `${savings.toLocaleString('ru-RU')} ₽`;
+                document.getElementById('calculator-result').classList.remove('hidden');
+            }
+        }
+        
+        // Расчёт экономии
+        function calculateSavings() {
+            const debtAmount = parseFloat(document.getElementById('debt-amount').value);
+            const creditorsCount = parseInt(document.getElementById('creditors-count').value);
+            const debtPeriod = parseInt(document.getElementById('debt-period').value) || 12;
+            
+            if (!debtAmount || debtAmount <= 0) {
+                showAlert('❌ Ошибка: Введите корректную сумму долга', 'error');
+                return;
+            }
+            
+            // Расчёт экономии
+            const savingsPercent = 0.52;
+            const savings = debtAmount * savingsPercent;
+            const newAmount = debtAmount - savings;
+            
+            // Дополнительные расчёты
+            const interestSavings = debtAmount * 0.15;
+            const finesSavings = debtAmount * 0.08;
+            const totalSavings = savings + interestSavings + finesSavings;
+            
+            // Множитель на количество кредиторов
+            const creditorsMultiplier = 1 + (creditorsCount - 1) * 0.1;
+            const adjustedSavings = savings * creditorsMultiplier;
+            
+            // Процент экономии
+            const savingsPercentValue = (savingsPercent * 100).toFixed(0);
+            
+            // Обновление UI
+            document.getElementById('result-value').textContent = `${adjustedSavings.toLocaleString('ru-RU')} ₽`;
+            document.getElementById('result-details').innerHTML = `
+                <div class="result-row">
+                    <span class="result-label">Ваш долг:</span>
+                    <span class="result-amount">${debtAmount.toLocaleString('ru-RU')} ₽</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Сумма к погашению:</span>
+                    <span class="result-amount">${newAmount.toLocaleString('ru-RU')} ₽</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Экономия на процентах:</span>
+                    <span class="result-amount positive">+${interestSavings.toLocaleString('ru-RU')} ₽</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Экономия на штрафах:</span>
+                    <span class="result-amount positive">+${finesSavings.toLocaleString('ru-RU')} ₽</span>
+                </div>
+                <div class="result-row" style="background: linear-gradient(135deg, rgba(0,102,255,0.18) 0%, rgba(102,126,234,0.15) 100%); font-weight: 800; border: 2px solid var(--primary);">
+                    <span class="result-label">ИТОГО ЭКОНОМИЯ:</span>
+                    <span class="result-amount positive" style="font-size: 22px;">${totalSavings.toLocaleString('ru-RU')} ₽</span>
+                </div>
+            `;
+            
+            // Прогресс бар с анимацией
+            const progress = Math.min((savingsPercent * 100), 100);
+            setTimeout(() => {
+                document.getElementById('progress-fill').style.width = `${progress}%`;
+            }, 100);
+            document.getElementById('progress-text').textContent = `${savingsPercentValue}%`;
+            
+            document.getElementById('calculator-result').classList.remove('hidden');
+            tg.HapticFeedback.notificationOccurred('success');
+        }
+        
+        // Отправка заявки
+        function submitConsultation(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                telegram: document.getElementById('telegram').value,
+                debtAmount: document.getElementById('form-debt-amount').value || 'Не указано',
+                message: document.getElementById('message').value || 'Не указано'
+            };
+            
+            // Показать загрузку
+            document.getElementById('submit-text').classList.add('hidden');
+            document.getElementById('submit-loading').classList.remove('hidden');
+            
+            // Отправляем данные в бота
+            tg.sendData(JSON.stringify({
+                type: 'consultation',
+                data: formData
+            }));
+            
+            showAlert('✅ Заявка отправлена! Мы свяжемся с вами в течение 15 минут.', 'success');
+            tg.HapticFeedback.notificationOccurred('success');
+            
+            // Очищаем форму через 2 секунды
+            setTimeout(() => {
+                document.getElementById('consultation-form').reset();
+                document.getElementById('submit-text').classList.remove('hidden');
+                document.getElementById('submit-loading').classList.add('hidden');
+            }, 2000);
+        }
+        
+        // Показать уведомление
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('consultation-alert');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = `<span>${message}</span>`;
+            alertDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                alertDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Обработка данных от бота
+        tg.onEvent('mainButtonClicked', function() {
+            tg.sendData(JSON.stringify({type: 'button_clicked'}));
+        });
+    </script>
+</body>
+</html>
